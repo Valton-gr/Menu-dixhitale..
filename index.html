@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Premium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ Restaurant Premium</h1>
+  <p>Shije tradicionale & moderne</p>
+</header>
+
+<div class="cart">
+  🪑 Tavolina: <input id="table" placeholder="Nr..."><br>
+  🛒 Shporta: <span id="count">0</span> | Total: <span id="total">0€</span><br>
+  <button onclick="sendOrder()">Porosit</button>
+  <button onclick="clearCart()" class="clear">Pastro</button>
+</div>
+
+<div class="tabs">
+  <button onclick="filterMenu('all')" class="active">Të gjitha</button>
+  <button onclick="filterMenu('food')">Ushqim</button>
+  <button onclick="filterMenu('drink')">Pije</button>
+</div>
+
+<div class="menu">
+
+  <div class="item food">
+    <img src="piza.jpg">
+    <div class="info">
+      <h3>Pizza Margherita</h3>
+      <p>Domate, mozzarella, borzilok</p>
+      <span>5€</span>
+      <button class="order" onclick="addToCart('Pizza Margherita',5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="burger clasic.jpg">
+    <div class="info">
+      <h3>Burger Classic</h3>
+      <p>Mish viçi, djathë, sallatë, salcë</p>
+      <span>4€</span>
+      <button class="order" onclick="addToCart('Burger Classic',4)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="pasta carbonar.jpg">
+    <div class="info">
+      <h3>Pasta Carbonara</h3>
+      <p>Makarona, vezë, pancetë, parmesan</p>
+      <span>6€</span>
+      <button class="order" onclick="addToCart('Pasta Carbonara',6)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="mish viqi.jpg">
+    <div class="info">
+      <h3>Steak Viçi</h3>
+      <p>Mish viçi premium, erëza, patate</p>
+      <span>12€</span>
+      <button class="order" onclick="addToCart('Steak Viçi',12)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="sallat cezar.jpg">
+    <div class="info">
+      <h3>Sallatë Cezar</h3>
+      <p>Pule, sallatë jeshile, salcë cezar</p>
+      <span>5€</span>
+      <button class="order" onclick="addToCart('Sallatë Cezar',5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="rizoto pule.jpg">
+    <div class="info">
+      <h3>Risotto Pule</h3>
+      <p>Oriz kremoz, pule, parmesan</p>
+      <span>7€</span>
+      <button class="order" onclick="addToCart('Risotto Pule',7)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="sandwich club.jpg">
+    <div class="info">
+      <h3>Sandwich Club</h3>
+      <p>Bukë tost, pule, bacon, salcë</p>
+      <span>4.5€</span>
+      <button class="order" onclick="addToCart('Sandwich Club',4.5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="peshk i fresket.jpg">
+    <div class="info">
+      <h3>Peshk i Freskët</h3>
+      <p>Peshk deti, limon, vaj ulliri</p>
+      <span>10€</span>
+      <button class="order" onclick="addToCart('Peshk i Freskët',10)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="tacos mexiko.jpg">
+    <div class="info">
+      <h3>Tacos Meksikane</h3>
+      <p>Mish, perime, salcë pikante</p>
+      <span>6€</span>
+      <button class="order" onclick="addToCart('Tacos Meksikane',6)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item food">
+    <img src="supe.jpg">
+    <div class="info">
+      <h3>Supë Ditore</h3>
+      <p>Perime të freskëta, erëza natyrale</p>
+      <span>3€</span>
+      <button class="order" onclick="addToCart('Supë Ditore',3)">Porosit</button>
+    </div>
+  </div>
+
+  <!-- PIJE -->
+  <div class="item drink">
+    <img src="cocacola.jpg">
+    <div class="info">
+      <h3>Coca Cola</h3>
+      <p>Pije freskuese</p>
+      <span>1.5€</span>
+      <button class="order" onclick="addToCart('Coca Cola',1.5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="fanta.jpg">
+    <div class="info">
+      <h3>Fanta</h3>
+      <p>Portokall</p>
+      <span>1.5€</span>
+      <button class="order" onclick="addToCart('Fanta',1.5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="sprite.jpg">
+    <div class="info">
+      <h3>Sprite</h3>
+      <p>Limon freskues</p>
+      <span>1.5€</span>
+      <button class="order" onclick="addToCart('Sprite',1.5)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="uje natyral.jpg">
+    <div class="info">
+      <h3>Ujë Natyral</h3>
+      <p>0.5L</p>
+      <span>1€</span>
+      <button class="order" onclick="addToCart('Ujë Natyral',1)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="lenge portokalli.jpg">
+    <div class="info">
+      <h3>Lëng Portokalli</h3>
+      <p>Natyral</p>
+      <span>2€</span>
+      <button class="order" onclick="addToCart('Lëng Portokalli',2)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="kafe expreso.jpg">
+    <div class="info">
+      <h3>Kafe Espresso</h3>
+      <p>Kafe e fortë italiane</p>
+      <span>1€</span>
+      <button class="order" onclick="addToCart('Kafe Espresso',1)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="cappocino.jpg">
+    <div class="info">
+      <h3>Cappuccino</h3>
+      <p>Kafe me qumësht</p>
+      <span>2€</span>
+      <button class="order" onclick="addToCart('Cappuccino',2)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="qaj bimor.jpg">
+    <div class="info">
+      <h3>Çaj Bimor</h3>
+      <p>Bimor</p>
+      <span>1€</span>
+      <button class="order" onclick="addToCart('Çaj Bimor',1)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="milkshake.jpg">
+    <div class="info">
+      <h3>Milkshake</h3>
+      <p>Vanilje / Çokollatë</p>
+      <span>3€</span>
+      <button class="order" onclick="addToCart('Milkshake',3)">Porosit</button>
+    </div>
+  </div>
+
+  <div class="item drink">
+    <img src="smothi frutash.jpg">
+    <div class="info">
+      <h3>Smoothie Frutash</h3>
+      <p>Fruta të freskëta</p>
+      <span>3€</span>
+      <button class="order" onclick="addToCart('Smoothie Frutash',3)">Porosit</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="cart-list" id="cartList"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
